@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TruthLens AI – Viral Claim vs Verified Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-icon">🔍</div>
+      <div class="logo-text">TruthLens AI</div>
+    </div>
+    <p class="tagline">Understand the truth behind viral information</p>
+    <div class="badge-row">
+      <span class="badge live">AI-Powered Analysis</span>
+      <span class="badge">Live News Verification</span>
+      <span class="badge">Real-time Detection</span>
+    </div>
+  </header>
+
+  <!-- PIPELINE STATUS BAR -->
+  <div class="pipeline-bar">
+    <div class="pipeline-bar-header">
+      <div class="pipeline-bar-title">📊 Fact-Check Pipeline</div>
+      <div class="pipeline-key-badges">
+        <span class="key-badge" id="hfKeyBadge">HF API</span>
+        <span class="key-badge" id="newsKeyBadge">NewsAPI</span>
+      </div>
+    </div>
+    <div class="pipeline-steps">
+      <div class="pipeline-step step-newsapi">
+        <div class="pipeline-step-num">① PRIORITY 1</div>
+        <div class="pipeline-step-name">NewsAPI</div>
+        <div class="pipeline-step-desc">Live articles · 80k+ sources</div>
+      </div>
+      <div class="pipeline-step step-scraper">
+        <div class="pipeline-step-num">② PRIORITY 2</div>
+        <div class="pipeline-step-name">Google News</div>
+        <div class="pipeline-step-desc">RSS scraper · fallback</div>
+      </div>
+      <div class="pipeline-step step-db">
+        <div class="pipeline-step-num">③ PRIORITY 3</div>
+        <div class="pipeline-step-name">Local DB</div>
+        <div class="pipeline-step-desc">Verified fact entries</div>
+      </div>
+      <div class="pipeline-step step-ai">
+        <div class="pipeline-step-num">④ PRIORITY 4</div>
+        <div class="pipeline-step-name">AI Analysis</div>
+        <div class="pipeline-step-desc">Mistral-7B · last resort</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT CARD -->
+  <div class="input-card">
+    <label class="input-label">Paste viral claim or message</label>
+    <textarea id="claimInput" placeholder="e.g. 'World War 3 has started! India facing massive LPG shortage. Scammers are using AI voice cloning to steal from bank accounts…'" rows="5"></textarea>
+    <div class="input-footer">
+      <span class="char-count" id="charCount">0 characters</span>
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyze()">
+        <span class="btn-icon">⚡</span> Analyze Claim
+      </button>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-wrap" id="loading">
+    <div class="spinner-ring"></div>
+    <div class="loading-steps">
+      <div class="loading-step" id="step1">⬡ Extracting keywords & tone…</div>
+      <div class="loading-step" id="step2">⬡ Classifying claim with AI…</div>
+      <div class="loading-step" id="step3">⬡ Fetching live news (NewsAPI)…</div>
+      <div class="loading-step" id="step4">⬡ Building verified analysis…</div>
+    </div>
+  </div>
+
+  <!-- NOT FOUND -->
+  <div class="not-found" id="notFound">
+    <div class="not-found-icon">🔭</div>
+    <h3>No Match Found</h3>
+    <p>This claim doesn't match our current verified database. Try a claim related to one of these topics:</p>
+    <div class="suggestions">
+      <button class="suggestion-btn" onclick="fillSample('lpg')">LPG shortage in India</button>
+      <button class="suggestion-btn" onclick="fillSample('iran')">Iran vs Israel war</button>
+      <button class="suggestion-btn" onclick="fillSample('voice scam')">AI voice scam</button>
+      <button class="suggestion-btn" onclick="fillSample('deepfake')">Deepfake politician video</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- Topic + Status -->
+    <div class="result-topbar">
+      <div class="result-topic" id="resultTopic"></div>
+      <div id="resultStatus"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="btn-reset" onclick="reset()">↩ New Analysis</button>
+      <button class="btn-share" id="shareBtn" onclick="shareResult()">⬆ Share Analysis</button>
+    </div>
+
+    <!-- Distortion Meter -->
+    <div class="meter-card">
+      <div class="meter-header">
+        <span class="meter-label">Distortion Level</span>
+        <span class="meter-value" id="meterValue">0%</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div class="meter-scale">
+        <span>Accurate</span><span>Misleading</span><span>Exaggerated</span><span>False</span>
+      </div>
+    </div>
+
+    <!-- Viral Claim vs Verified Reality -->
+    <div class="comparison-grid">
+      <div class="compare-card viral">
+        <div class="compare-label"><span class="compare-dot"></span>Viral Claim</div>
+        <div class="compare-text" id="claimText"></div>
+      </div>
+      <div class="compare-card reality">
+        <div class="compare-label"><span class="compare-dot"></span>Verified Reality</div>
+        <div class="compare-text" id="realityText"></div>
+      </div>
+    </div>
+
+    <!-- AI Explanation -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-avatar">🧠</div>
+        <div>
+          <div class="ai-name">TruthLens Analyzer</div>
+          <div class="ai-sub" id="aiSubLabel">AI · Confidence: HIGH</div>
+        </div>
+      </div>
+      <div class="ai-text" id="aiText"></div>
+    </div>
+
+    <!-- Detected Claims + Potential Impact -->
+    <div class="comparison-grid" style="margin-bottom:20px;">
+      <div class="sources-card" style="margin-bottom:0;">
+        <div class="sources-title" style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--accent);">◈</span> Detected Claims
+        </div>
+        <div class="sources-list" id="claimsList"></div>
+      </div>
+      <div class="sources-card" style="margin-bottom:0;border-color:rgba(244,114,182,0.15);">
+        <div class="sources-title" style="display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--accent3);">◈</span> Potential Impact
+        </div>
+        <div class="sources-list" id="impactList"></div>
+      </div>
+    </div>
+
+    <!-- Live News Articles -->
+    <div class="news-card" id="newsCard">
+      <div class="news-header">
+        <div class="news-title-row">
+          <div class="news-live-dot"></div>
+          <div class="news-section-title">Live News Verification</div>
+        </div>
+        <div class="news-query-badge" id="newsQueryBadge"></div>
+      </div>
+      <div id="newsContent">
+        <div class="news-loading">
+          <div class="news-spinner"></div>
+          Fetching real articles from NewsAPI…
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis Engine Status -->
+    <div class="sources-card" id="analysisSourcePanel">
+      <div class="sources-title" style="display:flex;align-items:center;gap:8px;">
+        <span style="color:var(--accent);">◈</span> Analysis Engine Status
+      </div>
+      <div class="engine-grid">
+
+        <div class="engine-row" id="eng-news">
+          <div class="engine-icon">📰</div>
+          <div class="engine-info">
+            <div class="engine-name">NewsAPI.org <span class="engine-model">Priority 1 · Live Articles</span></div>
+            <div class="engine-desc" id="eng-news-desc">Primary fact source · 80,000+ sources · real-time</div>
+          </div>
+          <div class="engine-badge" id="eng-news-badge"><span class="eng-dot"></span><span>Standby</span></div>
+        </div>
+
+        <div class="engine-row" id="eng-db">
+          <div class="engine-icon">🗄️</div>
+          <div class="engine-info">
+            <div class="engine-name">Verified Database <span class="engine-model">Priority 2 · Fallback</span></div>
+            <div class="engine-desc" id="eng-db-desc">Used when NewsAPI fails · hardcoded fact-checked entries</div>
+          </div>
+          <div class="engine-badge" id="eng-db-badge"><span class="eng-dot"></span><span>Standby</span></div>
+        </div>
+
+        <div class="engine-row" id="eng-scraper">
+          <div class="engine-icon">🔍</div>
+          <div class="engine-info">
+            <div class="engine-name">Google News Scraper <span class="engine-model">Priority 2 · RSS Feed</span></div>
+            <div class="engine-desc" id="eng-scraper-desc">Fallback when NewsAPI fails · scrapes Google News RSS · article titles used for reality</div>
+          </div>
+          <div class="engine-badge" id="eng-scraper-badge"><span class="eng-dot"></span><span>Standby</span></div>
+        </div>
+
+        <div class="engine-row" id="eng-api">
+          <div class="engine-icon">🤖</div>
+          <div class="engine-info">
+            <div class="engine-name">HuggingFace Classifier <span class="engine-model">Always · bart-large-mnli</span></div>
+            <div class="engine-desc" id="eng-api-desc">Topic & truth classification · runs in parallel always</div>
+          </div>
+          <div class="engine-badge" id="eng-api-badge"><span class="eng-dot"></span><span>Standby</span></div>
+        </div>
+
+      </div>
+      <div class="engine-summary" id="engineSummary"></div>
+    </div>
+
+  </div><!-- /#results -->
+
+  <footer>
+    TruthLens AI &nbsp;·&nbsp; Prototype Demo &nbsp;·&nbsp; Built for <span>Hackathon</span>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
