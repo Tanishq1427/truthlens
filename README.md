@@ -99,6 +99,21 @@ truthlens-ai/
 └── README.md
 
 ---
+## Screenshots
+
+### Homepage
+
+![Homepage](screenshots/homepage.png)
+
+### Analysis Result
+
+![Analysis](screenshots/result-analysis.png)
+
+![Analysis](screenshots/result-analysis1.png)
+
+### Hackathon Achievement
+
+![Certificate](screenshots/certificate.jpeg)
 
 ##  Project Outcomes
 
