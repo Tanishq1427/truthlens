@@ -70,23 +70,21 @@ This project represents my practical exploration into:
 - dotenv
 - REST APIs
 - Prompt Engineering
+## Project Structure
 
----
-
-#  Project Structure
-
+```text
 truthlens-ai/
 │
 ├── public/
 │   ├── index.html
-│   ├── css/
-│   └── js/
+│   ├── styles.css
+│   └── app.js
 │
-│── screenshots/
-│   ├── certificate.jpeg
+├── screenshots/
 │   ├── homepage.png
 │   ├── result-analysis.png
-│   └── result-analysis1.png
+│   ├── result-analysis1.png
+│   └── certificate.jpeg
 │
 ├── server/
 │   └── server.js
@@ -97,8 +95,7 @@ truthlens-ai/
 ├── package.json
 ├── package-lock.json
 └── README.md
-
----
+```
 ## Screenshots
 
 ### Homepage
